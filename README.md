@@ -1,6 +1,6 @@
-# VN Address API Server
+# OneStudio Vietnam Address API Server
 
-Central data server for Vietnamese administrative address lookups (Tỉnh/Thành phố, Quận/Huyện, Phường/Xã, old→new mapping table). Built so the **VN Address for WooCommerce** plugin can pull this data from one place instead of every store hitting VietMap directly or bundling a copy that goes stale.
+Central data server for Vietnamese administrative address lookups (Tỉnh/Thành phố, Quận/Huyện, Phường/Xã, old→new mapping table). Built so the **[OneStudio Vietnam Address for WooCommerce](https://github.com/onestudiovn/onestudio-vietnam-address-for-woocommerce)** plugin can pull this data from one place instead of every store hitting VietMap directly or bundling a copy that goes stale.
 
 The data itself comes from VietMap's open dataset (https://github.com/vietmap-company/vietnam_administrative_address) — this server does **not** call VietMap's paid Maps API and does not need an API key to run. It's a one-time pull, refreshed manually/periodically (see below), re-served to as many WooCommerce sites as call it.
 
@@ -36,8 +36,8 @@ Binding to `127.0.0.1` (not `0.0.0.0`) keeps the container reachable only from t
 ## Deploy on a VPS (no Docker)
 
 ```bash
-git clone <this repo> /opt/vn-address-api-server
-cd /opt/vn-address-api-server
+git clone https://github.com/onestudiovn/onestudio-vietnam-address-api-server.git /opt/onestudio-vietnam-address-api-server
+cd /opt/onestudio-vietnam-address-api-server
 npm install --omit=dev
 cp .env.example .env   # adjust PORT if needed
 
